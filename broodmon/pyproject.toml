@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "broodmon"
+version = "0.1.1"
+description = "Run shell commands in parallel; react to their output with a reactive edge graph."
+authors = [{name = "Jean Disset", email = "jdisset@mit.edu"}]
+readme = "README.md"
+dependencies = [
+	"pydantic",
+	"rich",
+	"dracon",
+	"sqlmodel>=0.0.22",
+	"croniter",
+	"pyte",
+	"pytimeparse2",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0,<2"]  # broodmon/mcp.py serves through FastMCP (the 1.x API)
+declair = ["declair-core"]
+test = [
+	"pytest",
+	"pytest-asyncio",
+]
+
+
+[project.scripts]
+broodmon = "broodmon.cli:main"
